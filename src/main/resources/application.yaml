@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: SwitfMoney
+  datasource:
+    url: jdbc:postgresql://localhost:5433/swiftmoney
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.banking: DEBUG
+    org.springframework.web: INFO
+
+# Scheduled Job Configuration
+commission:
+  calculation:
+    cron: "0 0 23 * * ?"     # Runs daily at 11:00 PM
+
+summary:
+  generation:
+    cron: "0 30 23 * * ?"    # Runs daily at 11:30 PM
+
+
+# Transaction Fee Configuration
+transaction:
+  fee:
+    percentage: 0.005         # 0.5%
+    max: 100.00
+  commission:
+    percentage: 0.20         # 20%
